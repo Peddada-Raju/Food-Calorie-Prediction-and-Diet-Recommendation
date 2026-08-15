@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Food Calorie Prediction & Diet Recommendation{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="hero-text">
+            <span class="hero-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI-Powered Nutrition Intelligence</span>
+            <h1>Discover Calories & Nutrients from a Single Photo</h1>
+            <p>Upload any meal photo to instantly recognize the dish, estimate portion size with computer vision, calculate precise macronutrients, and receive tailored dietary guidance.</p>
+            <div class="hero-actions">
+                <a href="{{ url_for('predict_page') }}" class="btn btn-primary"><i class="fa-solid fa-camera"></i> Analyze Your Food</a>
+                <a href="{{ url_for('about') }}" class="btn btn-secondary"><i class="fa-solid fa-circle-info"></i> How It Works</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-img-wrapper">
+                <img src="{{ url_for('static', filename='images/hero_food.jpg') }}" alt="Food Calorie AI Recognition" onerror="this.src='{{ url_for('static', filename='images/bread_sample.jpg') }}'">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Grid -->
+<section class="features-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Key Capabilities</h2>
+            <p>Combining Convolutional Neural Networks and Computer Vision for real-time dietary insights.</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon icon-emerald"><i class="fa-solid fa-utensils"></i></div>
+                <h3>Visual Food Classification</h3>
+                <p>Identifies 9 major food categories including breads, meats, soups, rice, desserts, and drinks with deep learning.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon icon-sky"><i class="fa-solid fa-ruler-combined"></i></div>
+                <h3>Portion Geometry Estimation</h3>
+                <p>Analyzes food surface area contours via OpenCV to calibrate calorie counts according to actual serving sizes.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon icon-amber"><i class="fa-solid fa-chart-pie"></i></div>
+                <h3>Macronutrient Profiling</h3>
+                <p>Calculates calories, protein, and total fat per serving based on comprehensive USDA nutritional data.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon icon-rose"><i class="fa-solid fa-heart-pulse"></i></div>
+                <h3>Tailored Diet Guidance</h3>
+                <p>Provides actionable dietary recommendations based on caloric density, protein ratios, and meal composition.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="workflow-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Simple 3-Step Process</h2>
+            <p>From snap to comprehensive nutritional analysis in seconds.</p>
+        </div>
+        
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <h3>Upload Dish Photo</h3>
+                <p>Snap a picture of your meal or upload an image file from your phone or desktop.</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <h3>Deep Neural Processing</h3>
+                <p>Our CNN model classifies the food category while contour analysis measures the food area.</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <h3>Get Macros & Advice</h3>
+                <p>View calories, proteins, fats, portion sizes, and download your nutritional report.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Ready to Check Your Meal?</h2>
+            <p>Experience fast and accurate calorie analysis powered by artificial intelligence.</p>
+            <a href="{{ url_for('predict_page') }}" class="btn btn-primary btn-large"><i class="fa-solid fa-arrow-right"></i> Try Food Analyzer Now</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  food-calorie-ai:
+    build: .
+    container_name: food_calorie_ai_app
+    ports:
+      - "5000:5000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=5000
+      - FLASK_DEBUG=False
+    restart: unless-stopped
+    volumes:
+      - ./web/static/uploads:/app/web/static/uploads

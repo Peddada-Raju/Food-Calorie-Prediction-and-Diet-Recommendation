@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}About & Food Categories - Food Calorie Prediction & Diet Recommendation{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="about-hero">
+    <div class="container">
+        <span class="badge badge-success"><i class="fa-solid fa-code-branch"></i> Technology & Model Specs</span>
+        <h1>About NutriAI Architecture</h1>
+        <p>Combining deep convolutional neural networks with computer vision geometry and standardized nutrition science to make calorie tracking seamless.</p>
+    </div>
+</section>
+
+<!-- System Architecture Section -->
+<section class="tech-overview">
+    <div class="container">
+        <div class="section-header">
+            <h2>Core Technology Stack</h2>
+            <p>Our four-stage pipeline for intelligent food nutrition analysis.</p>
+        </div>
+        
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3>1. Deep Learning CNN</h3>
+                <p>Sequential Convolutional Neural Network trained with data augmentation to categorize food items into 9 core dietary classes.</p>
+            </div>
+            
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fa-solid fa-vector-square"></i></div>
+                <h3>2. OpenCV Geometry</h3>
+                <p>Computer vision contour segmentation evaluates pixel density and surface area to categorize portion scale into Small, Medium, or Large.</p>
+            </div>
+            
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fa-solid fa-database"></i></div>
+                <h3>3. Nutrition Database</h3>
+                <p>Over 8,700 verified USDA food items with complete macronutrient profiles (Calories, Protein, Fat, Carbs, Minerals, Vitamins).</p>
+            </div>
+            
+            <div class="tech-card">
+                <div class="tech-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <h3>4. Recommendation Engine</h3>
+                <p>Contextual rule-based recommendation engine offering macronutrient balance checks, portion advice, and fitness tips.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Supported Food Categories -->
+<section class="categories-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>9 Supported Food Categories</h2>
+            <p>Our classifier is trained and calibrated across these fundamental food groups.</p>
+        </div>
+        
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-thumb">
+                    <img src="{{ url_for('static', filename='images/bread_sample.jpg') }}" alt="Bread" onerror="this.src='{{ url_for('static', filename='images/food_sample1.jpg') }}'">
+                    <span class="category-tag">Carbohydrates</span>
+                </div>
+                <div class="category-body">
+                    <h3>🍞 Breads & Buns</h3>
+                    <p>Breads, rolls, bagels, and baked grain products. Primary source of energy and complex carbs.</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-thumb">
+                    <img src="{{ url_for('static', filename='images/rice_sample.jpg') }}" alt="Rice" onerror="this.src='{{ url_for('static', filename='images/food_sample1.jpg') }}'">
+                    <span class="category-tag">Grains</span>
+                </div>
+                <div class="category-body">
+                    <h3>🍚 Rice & Grains</h3>
+                    <p>White rice, brown rice, fried rice, and pilaf. Essential staple for sustained physical stamina.</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-thumb">
+                    <img src="{{ url_for('static', filename='images/meat_sample.jpg') }}" alt="Meat" onerror="this.src='{{ url_for('static', filename='images/food_sample1.jpg') }}'">
+                    <span class="category-tag">High Protein</span>
+                </div>
+                <div class="category-body">
+                    <h3>🥩 Meats & Poultry</h3>
+                    <p>Chicken, beef, fish, and pork dishes. Crucial source of complete protein, zinc, and iron.</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-thumb">
+                    <img src="{{ url_for('static', filename='images/egg_sample.jpg') }}" alt="Egg" onerror="this.src='{{ url_for('static', filename='images/food_sample1.jpg') }}'">
+                    <span class="category-tag">High Protein</span>
+                </div>
+                <div class="category-body">
+                    <h3>🥚 Eggs & Omelettes</h3>
+                    <p>Boiled, scrambled, and poached eggs. Nutrient-dense with high bioavailability and healthy fats.</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-thumb">
+                    <img src="{{ url_for('static', filename='images/soups_sample.jpg') }}" alt="Soups" onerror="this.src='{{ url_for('static', filename='images/food_sample1.jpg') }}'">
+                    <span class="category-tag">Hydration</span>
+                </div>
+                <div class="category-body">
+                    <h3>🍲 Soups & Broths</h3>
+                    <p>Vegetable, chicken, and miso broths. High water content, soothing, low calorie density.</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-thumb">
+                    <img src="{{ url_for('static', filename='images/deserts_sample.jpg') }}" alt="Desserts" onerror="this.src='{{ url_for('static', filename='images/food_sample1.jpg') }}'">
+                    <span class="category-tag">Treat</span>
+                </div>
+                <div class="category-body">
+                    <h3>🍰 Desserts & Sweets</h3>
+                    <p>Cakes, pastries, ice cream, and sweets. High energy density suited for moderation.</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-thumb">
+                    <img src="{{ url_for('static', filename='images/fastfoods_sample.jpg') }}" alt="Fast Foods" onerror="this.src='{{ url_for('static', filename='images/food_sample1.jpg') }}'">
+                    <span class="category-tag">Fast Food</span>
+                </div>
+                <div class="category-body">
+                    <h3>🍔 Fast Foods</h3>
+                    <p>Burgers, fries, pizzas, and quick snacks. Calorie dense with distinct fat/sodium profiles.</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-thumb">
+                    <img src="{{ url_for('static', filename='images/rawfood_sample.jpg') }}" alt="Raw Food" onerror="this.src='{{ url_for('static', filename='images/food_sample1.jpg') }}'">
+                    <span class="category-tag">Vitamins & Fiber</span>
+                </div>
+                <div class="category-body">
+                    <h3>🥗 Raw Food & Salads</h3>
+                    <p>Fresh greens, fruits, vegetables, and raw salads. Loaded with dietary fiber and antioxidants.</p>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-thumb">
+                    <img src="{{ url_for('static', filename='images/drinks_sample.jpg') }}" alt="Drinks" onerror="this.src='{{ url_for('static', filename='images/food_sample1.jpg') }}'">
+                    <span class="category-tag">Beverage</span>
+                </div>
+                <div class="category-body">
+                    <h3>🥤 Drinks & Beverages</h3>
+                    <p>Smoothies, juices, coffee, and teas. Liquid calories, electrolyte balance, and hydration.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

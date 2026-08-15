@@ -1,0 +1,31 @@
+{
+  "model_name": "food_cnn_model",
+  "architecture": "Sequential Convolutional Neural Network (4 Conv2D blocks + Dropout + Dense)",
+  "input_shape": [64, 64, 3],
+  "framework": "TensorFlow / Keras",
+  "number_of_classes": 9,
+  "classes": [
+    "bread",
+    "deserts",
+    "drinks",
+    "egg",
+    "fastfoods",
+    "meat",
+    "rawfood",
+    "rice",
+    "soups"
+  ],
+  "preprocessing": {
+    "resize": [64, 64],
+    "color_mode": "RGB",
+    "rescaling": "1/255.0"
+  },
+  "area_estimation": {
+    "method": "OpenCV Contour Analysis (Threshold 128)",
+    "thresholds": {
+      "small": 100000,
+      "medium": 300000,
+      "scale_factor_base": 300000
+    }
+  }
+}

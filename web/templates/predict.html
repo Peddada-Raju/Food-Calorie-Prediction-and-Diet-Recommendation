@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}Food Calorie Prediction & Diet Recommendation - Analyzer{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/predict.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="analyzer-hero">
+    <div class="container">
+        <h1>AI Food Calorie & Macro Analyzer</h1>
+        <p>Upload a clear photo of your dish to estimate portion size, calories, protein, fat, and get tailored nutritional advice.</p>
+    </div>
+</section>
+
+<section class="analyzer-main">
+    <div class="container">
+        <div class="analyzer-grid">
+            
+            <!-- Upload Panel -->
+            <div class="card upload-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-cloud-arrow-up"></i> Upload Meal Image</h2>
+                </div>
+                
+                <form action="{{ url_for('predict_page') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
+                    <div class="upload-dropzone" id="dropzone">
+                        <div class="upload-icon"><i class="fa-solid fa-camera"></i></div>
+                        <h3>Drag & drop your food photo</h3>
+                        <p>Supports JPG, PNG, WEBP up to 16MB</p>
+                        
+                        <label for="fileInput" class="btn btn-secondary"><i class="fa-solid fa-folder-open"></i> Browse Files</label>
+                        <input type="file" id="fileInput" name="file" accept="image/*" required style="display: none;">
+                    </div>
+                    
+                    <div class="file-preview-box" id="filePreviewBox" style="display: none;">
+                        <img id="previewImg" src="" alt="Selected food preview">
+                        <div class="file-meta">
+                            <span id="previewName" class="file-name">filename.jpg</span>
+                            <span id="previewSize" class="file-size">0 KB</span>
+                            <button type="button" class="btn-remove" id="btnRemoveFile"><i class="fa-solid fa-trash"></i> Remove</button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block" id="submitBtn" disabled>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Food Nutrition
+                    </button>
+                </form>
+            </div>
+
+            <!-- Analysis Results Panel -->
+            <div class="card results-card">
+                {% if result %}
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-chart-column"></i> Nutrition Breakdown</h2>
+                    <span class="badge badge-success"><i class="fa-solid fa-check"></i> Analysis Complete</span>
+                </div>
+                
+                <div class="results-content">
+                    <div class="result-top">
+                        {% if img_filename %}
+                        <div class="result-image-box">
+                            <img src="{{ url_for('static', filename='uploads/' + img_filename) }}" alt="Analyzed Dish">
+                            <div class="image-overlay-badge">
+                                <span>{{ result.predicted_class|capitalize }}</span>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="result-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Detected Category</span>
+                                <span class="summary-value highlight">{{ result.predicted_class|capitalize }}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Model Confidence</span>
+                                <span class="summary-value">{{ result.confidence }}%</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Portion Size</span>
+                                <span class="summary-value portion-badge portion-{{ result.size|lower }}">{{ result.size }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if result.nutrition_info %}
+                    <div class="macro-grid">
+                        <div class="macro-card calorie-card">
+                            <div class="macro-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                            <div class="macro-info">
+                                <span class="macro-label">Total Calories</span>
+                                <span class="macro-val">{{ result.nutrition_info.calories }} <small>kcal</small></span>
+                            </div>
+                        </div>
+
+                        <div class="macro-card protein-card">
+                            <div class="macro-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                            <div class="macro-info">
+                                <span class="macro-label">Protein</span>
+                                <span class="macro-val">{{ result.nutrition_info.protein }} <small>g</small></span>
+                            </div>
+                        </div>
+
+                        <div class="macro-card fat-card">
+                            <div class="macro-icon"><i class="fa-solid fa-droplet"></i></div>
+                            <div class="macro-info">
+                                <span class="macro-label">Total Fat</span>
+                                <span class="macro-val">{{ result.nutrition_info.total_fat }} <small>g</small></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bars -->
+                    <div class="nutritional-bars">
+                        <h4>Estimated Daily Value Ratio</h4>
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Calories (Ref: 2,000 kcal)</span> <span>{{ (result.nutrition_info.calories / 20)|round(1) }}%</span></div>
+                            <div class="progress-track"><div class="progress-fill fill-calories" style="width: {{ [100, (result.nutrition_info.calories / 20)]|min }}%;"></div></div>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Protein (Ref: 50g)</span> <span>{{ (result.nutrition_info.protein / 50 * 100)|round(1) }}%</span></div>
+                            <div class="progress-track"><div class="progress-fill fill-protein" style="width: {{ [100, (result.nutrition_info.protein / 50 * 100)]|min }}%;"></div></div>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar-label"><span>Total Fat (Ref: 70g)</span> <span>{{ (result.nutrition_info.total_fat / 70 * 100)|round(1) }}%</span></div>
+                            <div class="progress-track"><div class="progress-fill fill-fat" style="width: {{ [100, (result.nutrition_info.total_fat / 70 * 100)]|min }}%;"></div></div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if result.diet_recommendations %}
+                    <div class="recommendations-box">
+                        <h4><i class="fa-solid fa-lightbulb"></i> Actionable Diet Recommendations</h4>
+                        <ul class="rec-list">
+                            {% for rec in result.diet_recommendations %}
+                            <li>{{ rec }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <div class="action-row">
+                        <a href="{{ url_for('predict_page') }}" class="btn btn-secondary"><i class="fa-solid fa-rotate-left"></i> Analyze Another Dish</a>
+                        <button class="btn btn-primary" id="btnDownloadReport"><i class="fa-solid fa-download"></i> Download Report</button>
+                    </div>
+                </div>
+                {% else %}
+                <div class="placeholder-state">
+                    <div class="placeholder-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <h3>Ready for Your Meal Photo</h3>
+                    <p>Select or drag a food picture into the upload box on the left. Our CNN deep learning model and portion analyzer will generate instant nutritional facts and health advice.</p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Capture Tips Section -->
+<section class="tips-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Tips for Maximum Prediction Accuracy</h2>
+            <p>Help the AI get the most precise recognition and portion measurement.</p>
+        </div>
+        <div class="tips-grid">
+            <div class="tip-box">
+                <i class="fa-solid fa-sun"></i>
+                <h4>Good Natural Lighting</h4>
+                <p>Avoid harsh shadows so colors and textures of ingredients remain clear.</p>
+            </div>
+            <div class="tip-box">
+                <i class="fa-solid fa-expand"></i>
+                <h4>Centered Top-Down Angle</h4>
+                <p>Frame the entire plate within the photo to optimize OpenCV contour portion sizing.</p>
+            </div>
+            <div class="tip-box">
+                <i class="fa-solid fa-plate-wheat"></i>
+                <h4>Single Dish in Frame</h4>
+                <p>Focus on one primary dish or plate for accurate calorie and macro computation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% if result %}
+<script>
+    window.ANALYSIS_DATA = {{ result|tojson }};
+</script>
+{% endif %}
+{% endblock %}
